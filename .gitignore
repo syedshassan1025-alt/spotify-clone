@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# SQLite runtime database (auto-created and seeded on startup)
+backend/data/*.db
+backend/data/*.db-wal
+backend/data/*.db-shm
+
+# Environment / local overrides
+.env
+.env.local
+.env.*.local
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
