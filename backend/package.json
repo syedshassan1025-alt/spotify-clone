@@ -2,19 +2,18 @@
   "name": "spotify-clone-backend",
   "version": "1.0.0",
   "private": true,
-  "description": "Local Express + SQLite API and audio server for Spotify Clone",
+  "description": "Local Express + SQLite API and audio server for Spotify Clone (uses built-in node:sqlite, zero native builds)",
   "main": "src/index.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
   "scripts": {
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",
     "seed": "node src/seed.js"
   },
   "dependencies": {
-    "better-sqlite3": "^11.8.1",
     "cors": "^2.8.5",
     "express": "^4.21.2"
-  },
-  "allowScripts": {
-    "better-sqlite3@11.10.0": true
   }
 }

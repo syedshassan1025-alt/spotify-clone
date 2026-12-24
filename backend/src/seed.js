@@ -145,12 +145,12 @@ function seed({ force = false } = {}) {
 
   const insertTrack = db.prepare(`
     INSERT OR IGNORE INTO tracks (slug, title, artist, album, genre, duration, audio_url, cover_url, accent_color, year, liked)
-    VALUES (@slug, @title, @artist, @album, @genre, @duration, @audio_url, @cover_url, @accent_color, @year, @liked)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
 
   const insertPlaylist = db.prepare(`
     INSERT OR IGNORE INTO playlists (slug, name, description, cover_url, accent_color, owner)
-    VALUES (@slug, @name, @description, @cover_url, @accent_color, @owner)
+    VALUES (?, ?, ?, ?, ?, ?)
   `);
 
   const insertPlaylistTrack = db.prepare(`
@@ -160,14 +160,33 @@ function seed({ force = false } = {}) {
 
   const runSeed = db.transaction(() => {
     for (const track of SAMPLE_TRACKS) {
-      insertTrack.run(track);
+      insertTrack.run(
+        track.slug,
+        track.title,
+        track.artist,
+        track.album,
+        track.genre,
+        track.duration,
+        track.audio_url,
+        track.cover_url,
+        track.accent_color,
+        track.year,
+        track.liked
+      );
     }
 
     const trackRows = db.prepare('SELECT id, slug FROM tracks').all();
     const trackIdBySlug = new Map(trackRows.map((row) => [row.slug, row.id]));
 
     for (const playlist of SAMPLE_PLAYLISTS) {
-      insertPlaylist.run(playlist);
+      insertPlaylist.run(
+        playlist.slug,
+        playlist.name,
+        playlist.description,
+        playlist.cover_url,
+        playlist.accent_color,
+        playlist.owner
+      );
       const playlistRow = db.prepare('SELECT id FROM playlists WHERE slug = ?').get(playlist.slug);
       if (!playlistRow) continue;
 

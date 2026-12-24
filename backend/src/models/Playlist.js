@@ -18,7 +18,7 @@ const Playlist = {
       `)
       .all();
 
-    return playlists;
+    return playlists.map((row) => ({ ...row }));
   },
 
   findById(id) {

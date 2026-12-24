@@ -1,6 +1,6 @@
 # Wavebox — Local Spotify Clone
 
-A clean, localhost-only Spotify clone built with **React (Vite) + Tailwind CSS**, **Node.js + Express**, and **SQLite** (`better-sqlite3`).
+A clean, localhost-only Spotify clone built with **React (Vite) + Tailwind CSS**, **Node.js + Express**, and **SQLite** (built-in `node:sqlite`, requires Node.js 22.5+, zero C++ build tools needed).
 
 Both servers bind strictly to `127.0.0.1` so the app is only reachable locally:
 - **Frontend:** `http://localhost:3000` (proxies `/api` and `/audio` to the backend)
@@ -69,9 +69,8 @@ npm run dev
 
 Open **http://localhost:3000** in your browser.
 
-> **Note for npm 12+ users:** npm 12 may block native install scripts by default. If prompted about `better-sqlite3` (backend) or `esbuild` (frontend), approve and rebuild them:
+> **Note for npm 12+ users:** npm 12 may block native install scripts by default. If prompted about `esbuild` (frontend), approve and rebuild it:
 > ```bash
-> npm install-scripts approve better-sqlite3 && npm rebuild better-sqlite3
 > npm install-scripts approve esbuild && npm rebuild esbuild
 > ```
 
